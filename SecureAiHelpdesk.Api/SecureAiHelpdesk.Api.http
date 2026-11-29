@@ -1,0 +1,6 @@
+@SecureAiHelpdesk.Api_HostAddress = http://localhost:5041
+
+GET {{SecureAiHelpdesk.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

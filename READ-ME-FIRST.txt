@@ -1,0 +1,17 @@
+FOR YOUR EXISTING PROJECT
+
+1. Install Git + GitHub CLI if you haven't:  winget install Git.Git   winget install GitHub.cli
+   Then set your identity once:
+     git config --global user.name "Your Name"
+     git config --global user.email "you@example.com"
+
+2. Copy EVERYTHING from this zip into your project root (the folder with the .slnx file).
+   If Windows asks about files that already exist (for example .gitignore), choose "Skip".
+
+3. If you already have a .gitignore, open it and make sure it contains: bin/  obj/  .vs/  .env
+   (The kit's .gitignore has a full list; paste any missing lines.)
+
+4. In PowerShell, from the project root:
+     powershell -ExecutionPolicy Bypass -File .\SETUP-REPO.ps1
+
+5. The script stops (without committing) if bin/, obj/ or .env would be uploaded.

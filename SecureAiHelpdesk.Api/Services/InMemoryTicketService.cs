@@ -1,6 +1,6 @@
 using SecureAiHelpdesk.Api.Models;
 
-namespace SecureAIHelpdesk.Api.Services;
+namespace SecureAiHelpdesk.Api.Services;
 
 /*the real work, using a plain list for now. 
 In Week 3 you replace it with the database.*/

@@ -1,11 +1,11 @@
 # Learning Log
 
-Write 2-3 sentences after each week: what you learned, what broke, how you fixed it. This becomes interview material.
+2-3 sentences after each week: what I learned, what broke, how I fixed it.
 
 ## Week 1
-- Learned:
-- Got stuck on:
-- Fixed by:
+- Learned: how an ASP.NET Core controller, service and model fit together; what dependency injection does.
+- Got stuck on: the wwwroot error when running the app.
+- Fixed by: clearing the bin and obj folders and running again.
 
 ## Week 2
 - Learned:

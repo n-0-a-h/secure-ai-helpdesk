@@ -12,6 +12,8 @@ An internal IT helpdesk where employees log tickets and an AI service automatica
 
 ---
 
+![Swagger UI showing the tickets API](docs/images/swagger-week1.png)
+
 ## Table of Contents
 1. [Features](#features)
 2. [Architecture](#architecture)
@@ -31,9 +33,10 @@ An internal IT helpdesk where employees log tickets and an AI service automatica
 
 ## Features
 
-Tick these off as you build them (change `[ ]` to `[x]`).
+Tick these off as I build them (change `[ ]` to `[x]`).
 
-- [ ] Create, read, update, delete tickets (REST API + Swagger UI)
+- [x] Create, read and delete tickets (REST API + Swagger UI)
+- [ ] Update tickets (PUT) and input validation
 - [ ] Input validation and clean error responses (ProblemDetails)
 - [ ] User registration and login with **JWT**
 - [ ] Password hashing with **BCrypt**
@@ -110,7 +113,7 @@ cd secure-ai-helpdesk
 dotnet run --project SecureAiHelpdesk.Api
 ```
 
-Open the URL printed in the terminal and add `/swagger`.
+Open the URL printed in the terminal and add `/swagger`. If `dotnet run --project SecureAiHelpdesk.Api` gives an error, navigate to `SecureAiHelpdesk.Api` folder and run `dotnet run` command in the terminal.
 
 ### Run everything with Docker _(available from Phase 3)_
 
@@ -123,17 +126,17 @@ docker compose up --build
 
 _Filled in as endpoints are built._
 
-| Method | Route | Auth | Description |
+| Method | Route | Status | Description |
 |---|---|---|---|
-| GET | `/api/tickets` | User | List tickets (own tickets; Admin sees all) |
-| GET | `/api/tickets/{id}` | User | Get one ticket |
-| POST | `/api/tickets` | User | Create a ticket (AI classifies it) |
-| PUT | `/api/tickets/{id}` | User/Admin | Update a ticket |
-| DELETE | `/api/tickets/{id}` | Admin | Delete a ticket |
-| POST | `/auth/register` | Public | Register |
-| POST | `/auth/login` | Public | Log in, returns JWT |
-| GET | `/api/audit-logs` | Admin | View audit log |
-| GET | `/health` | Public | Health check |
+| GET | `/api/tickets` | ✅ Live | List all tickets |
+| GET | `/api/tickets/{id}` | ✅ Live | Get one ticket |
+| POST | `/api/tickets` | ✅ Live | Create a ticket |
+| DELETE | `/api/tickets/{id}` | ✅ Live | Delete a ticket |
+| PUT | `/api/tickets/{id}` | ⬜ Week 2 | Update a ticket |
+| POST | `/auth/register` | ⬜ Week 3 | Register |
+| POST | `/auth/login` | ⬜ Week 3 | Log in, returns JWT |
+| GET | `/api/audit-logs` | ⬜ Week 4 | View audit log (Admin) |
+| GET | `/health` | ⬜ Week 5 | Health check |
 
 ## Security
 
@@ -170,7 +173,7 @@ dotnet test
 
 | Phase | Weeks | Focus | Status |
 |---|---|---|---|
-| 1 | 1–2 | C# foundations + API skeleton | ⬜ |
+| 1 | 1–2 | C# foundations + API skeleton | 🟡 In progress (Week 1 done) |
 | 2 | 3–4 | Database, auth, roles, audit | ⬜ |
 | 3 | 5–6 | Docker, Oracle deployment, CI/CD | ⬜ |
 | 4 | 7–8 | k3s, Secrets, HTTPS | ⬜ |
@@ -190,4 +193,4 @@ dotnet test
 
 ## Author
 
-Built by **Hlompho Nyathi** as a 16-week learning project. [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE) · [GitHub](https://github.com/n-0-a-h)
+Built by **Hlompho Nyathi** as a 16-week learning project. [LinkedIn](https://linkedin.com/in/hlompho-nyathi-44a9b4309  ) · [GitHub](https://github.com/n-0-a-h)

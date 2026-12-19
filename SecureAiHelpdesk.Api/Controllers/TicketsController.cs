@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using SecureAiHelpdesk.Api.DTOs;
 using SecureAiHelpdesk.Api.Models;
 using SecureAiHelpdesk.Api.Services;
 
@@ -16,25 +17,62 @@ public class TicketsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<IEnumerable<Ticket>> GetAll() => Ok(_service.GetAll());
+    public async Task<ActionResult<IEnumerable<TicketResponseDto>>> GetAll(CancellationToken ct)
+    {
+        var tickets = await _service.GetAllAsync(ct);
+        return Ok(tickets.Select(t => ToResponse(t)));
+    }
 
     [HttpGet("{id:int}")]
-    public ActionResult<Ticket> GetById(int id)
+    public async Task<ActionResult<TicketResponseDto>> GetById(int id, CancellationToken ct)
     {
-        var ticket = _service.GetById(id);
-        return ticket is null ? NotFound() : Ok(ticket);
+        var ticket = await _service.GetByIdAsync(id, ct);
+        return ticket is null ? NotFound() : Ok(ToResponse(ticket));
     }
 
     [HttpPost]
-    public ActionResult<Ticket> Create(Ticket ticket)
+    public async Task<ActionResult<TicketResponseDto>> Create(CreateTicketDto dto, CancellationToken ct)
     {
-        var created = _service.Create(ticket);
-        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        var ticket = new Ticket
+        {
+            Title = dto.Title,
+            Description = dto.Description
+        };
+
+        var created = await _service.CreateAsync(ticket, ct);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, ToResponse(created));
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<ActionResult<TicketResponseDto>> Update(int id, UpdateTicketDto dto, CancellationToken ct)
+    {
+        var changes = new Ticket
+        {
+            Title = dto.Title,
+            Description = dto.Description,
+            Status = dto.Status!.Value,
+            Urgency = dto.Urgency!.Value
+        };
+
+        var updated = await _service.UpdateAsync(id, changes, ct);
+        return updated is null ? NotFound() : Ok(ToResponse(updated));
     }
 
     [HttpDelete("{id:int}")]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
-        return _service.Delete(id) ? NoContent() : NotFound();
+        var deleted = await _service.DeleteAsync(id, ct);
+        return deleted ? NoContent() : NotFound();
     }
+
+    private static TicketResponseDto ToResponse(Ticket ticket) => new()
+    {
+        Id = ticket.Id,
+        Title = ticket.Title,
+        Description = ticket.Description,
+        Category = ticket.Category,
+        Urgency = ticket.Urgency,
+        Status = ticket.Status,
+        CreatedAt = ticket.CreatedAt
+    };
 }

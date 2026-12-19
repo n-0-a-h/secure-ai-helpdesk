@@ -4,8 +4,9 @@ namespace SecureAiHelpdesk.Api.Services;
 
 public interface ITicketService
 {
-    IEnumerable<Ticket> GetAll();
-    Ticket? GetById(int id);
-    Ticket Create(Ticket ticket);
-    bool Delete(int id);
+    Task<IEnumerable<Ticket>> GetAllAsync(CancellationToken ct = default);
+    Task<Ticket?> GetByIdAsync(int id, CancellationToken ct = default);
+    Task<Ticket> CreateAsync(Ticket ticket, CancellationToken ct = default);
+    Task<Ticket?> UpdateAsync(int id, Ticket changes, CancellationToken ct = default);
+    Task<bool> DeleteAsync(int id, CancellationToken ct = default);
 }

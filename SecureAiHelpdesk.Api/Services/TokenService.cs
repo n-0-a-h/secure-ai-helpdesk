@@ -6,6 +6,7 @@ using SecureAiHelpdesk.Api.Models;
 
 namespace SecureAiHelpdesk.Api.Services;
 
+/* CREATE THE TOKEN if login was successful (wristband at a festival)*/
 public class TokenService
 {
     private readonly IConfiguration _config;
